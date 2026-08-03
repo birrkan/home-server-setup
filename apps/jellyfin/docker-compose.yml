@@ -1,0 +1,25 @@
+name: apps-jellyfin
+
+networks:
+  proxy:
+    external: true
+    name: nginxpm_network
+
+services:
+  jellyfin:
+    container_name: jellyfin
+    image: jellyfin/jellyfin:latest
+    restart: always
+    networks:
+      - proxy
+    volumes:
+      - ./config:/config
+      - ./cache:/cache
+      - ./media:/media
+      - ${MUSIC_PATH}:/media/music
+      - ${MOVIES_PATH}:/media/movies
+      - ${MOVIES_PATH_2}:/media/movies_2
+      - ${SHOWS_PATH}:/media/shows
+      - ${ANIME}:/media/anime
+    ports:
+      - "8096:8096"

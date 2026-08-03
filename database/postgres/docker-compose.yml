@@ -1,0 +1,22 @@
+name: database
+
+networks:
+  internal:
+    external: true
+    name: internal_network
+
+services:
+  postgres:
+    container_name: postgres
+    image: postgres:latest
+    restart: always
+    networks:
+      - internal
+    environment:
+      POSTGRES_USER: birkan
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    volumes:
+      - ./data:/var/lib/postgresql
+      - ./secrets/password.txt:/run/secrets/postgres_password:ro
+    ports:
+      - "5432:5432"

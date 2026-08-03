@@ -1,0 +1,26 @@
+name: apps-gitea
+
+networks:
+  proxy:
+    external: true
+    name: nginxpm_network
+  internal:
+    external: true
+    name: internal_network
+
+services:
+  gitea:
+    container_name: gitea
+    image: docker.gitea.com/gitea:1.26.1-rootless
+    restart: always
+    networks:
+      - proxy
+      - internal
+    volumes:
+      - ./data:/var/lib/gitea
+      - ./config:/etc/gitea
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+    ports:
+      - "3232:3000"
+      - "2222:2222"

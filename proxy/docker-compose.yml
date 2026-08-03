@@ -1,0 +1,26 @@
+name: proxy
+
+networks:
+  proxy:
+    name: nginxpm_network
+    driver: bridge
+  internal:
+    name: internal_network
+    driver: bridge
+
+services:
+  nginx-proxy-manager:
+    container_name: nginx-proxy-manager
+    image: jc21/nginx-proxy-manager:latest
+    restart: always
+    networks:
+      - proxy
+    volumes:
+      - ./data:/data
+      - ./letsencrypt:/etc/letsencrypt
+    ports:
+      - "80:80"
+      - "443:443"
+      - "81:81"
+    environment:
+      TZ: ${TZ}
