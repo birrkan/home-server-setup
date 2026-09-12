@@ -25,7 +25,7 @@ services:
       - internal
 
   beszel-agent:
-    image: henrygd/beszel-agent:latest
+    image: henrygd/beszel-agent-nvidia:latest
     container_name: beszel-agent
     restart: unless-stopped
     network_mode: host
@@ -38,3 +38,11 @@ services:
       HUB_URL: http://localhost:8090
       TOKEN: ${BESZEL_AGENT_TOKEN}
       KEY: ${BESZEL_AGENT_KEY}
+    deploy:
+      resources:
+        reservations:
+          devices:
+          - driver: nvidia
+            count: all
+            capabilities:
+            - utility

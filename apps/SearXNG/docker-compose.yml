@@ -1,0 +1,19 @@
+name: apps-searxng
+
+networks:
+  proxy:
+    external: true
+    name: nginxpm_network
+
+services:
+  searxng:
+    container_name: searxng
+    image: searxng/searxng:latest
+    restart: always
+    networks:
+      - proxy
+    volumes:
+      - ./config/:/etc/searxng
+      - ./data/:/var/cache/searxng
+    ports:
+      - "8092:8080"

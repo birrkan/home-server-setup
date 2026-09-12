@@ -17,6 +17,8 @@ services:
       - ./cache:/cache
       - ./media:/media
       - ${MUSIC_PATH}:/media/music
+      - ${PODCAST_PATH}:/media/podcasts
+      - ${WORLD_ESCAPE_PATH}:/media/world-escape
       - ${MOVIES_PATH}:/media/movies
       - ${MOVIES_PATH_2}:/media/movies_2
       - ${SHOWS_PATH}:/media/shows
